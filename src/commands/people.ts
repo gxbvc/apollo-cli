@@ -31,8 +31,10 @@ export async function searchPeople(opts: PeopleSearchOpts) {
         .split(",")
         .map((s) => s.trim());
     if (opts.companySize)
+      // Ranges use "min,max" format (e.g. "501,1000"). Multiple ranges separated by "|"
+      // e.g. "501,1000|1001,5000" → ["501,1000", "1001,5000"]
       body.organization_num_employees_ranges = opts.companySize
-        .split(",")
+        .split("|")
         .map((s) => s.trim());
     if (opts.seniority)
       body.person_seniority = opts.seniority.split(",").map((s) => s.trim());
@@ -41,13 +43,14 @@ export async function searchPeople(opts: PeopleSearchOpts) {
     if (opts.revealPersonalEmails) body.reveal_personal_emails = true;
     if (opts.revealPhones) body.reveal_phone_number = true;
 
-    const res = await apiPost("/mixed_people/search", body);
+    const res = await apiPost("/mixed_people/api_search", body);
     outputOk({
       people: res.people || [],
-      pagination: res.pagination || {
+      pagination: {
         page: body.page,
         per_page: body.per_page,
-        total_entries: res.pagination?.total_entries,
+        total_entries: res.total_entries ?? res.pagination?.total_entries,
+        ...(res.pagination || {}),
       },
       credits_consumed: res.credits_consumed,
     });

@@ -37,12 +37,35 @@ apollo-cli people search --titles "Event Planner" --location "Dallas, Texas" --l
 apollo-cli people search \
   --titles "Event Planner,Event Coordinator" \
   --seniority "manager,director" \
-  --company-size "51,200" \
+  --company-size "501,1000" \
+  --limit 25
+
+# Multiple company size ranges (use | to separate ranges)
+apollo-cli people search \
+  --titles "Event Planner" \
+  --company-size "501,1000|1001,5000|5001,10000" \
   --limit 25
 
 # Include personal emails and phone numbers
 apollo-cli people search --titles "CTO" --reveal-personal-emails --reveal-phones
 ```
+
+#### Company Size Ranges
+
+The `--company-size` flag uses **comma-separated min,max pairs** (not dashes). Multiple ranges are separated by the CLI's normal comma splitting, so pass them as a single string with ranges:
+
+| Range | Format |
+|-------|--------|
+| 1-10 employees | `"1,10"` |
+| 11-50 | `"11,50"` |
+| 51-200 | `"51,200"` |
+| 201-500 | `"201,500"` |
+| 501-1,000 | `"501,1000"` |
+| 1,001-5,000 | `"1001,5000"` |
+| 5,001-10,000 | `"5001,10000"` |
+| 10,001+ | `"10001,50000"` |
+
+When calling the API directly, pass multiple ranges as an array: `"organization_num_employees_ranges": ["501,1000", "1001,5000"]`
 
 ### People Enrichment
 
