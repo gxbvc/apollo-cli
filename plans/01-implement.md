@@ -6,7 +6,7 @@ A Ruby CLI wrapping the Apollo.io REST API for prospect searching, people enrich
 
 ## Scope
 
-Primary use case: finding and enriching corporate event planner prospects for Trigg Watson's cold outreach campaigns. Searching by title, industry, company size, location. Exporting leads for use in ReachInbox campaigns.
+Primary use case: finding and enriching corporate event planner prospects for a client's cold outreach campaigns. Searching by title, industry, company size, location. Exporting leads for use in ReachInbox campaigns.
 
 ## Architecture
 
@@ -122,8 +122,8 @@ The `people search` command should support these common filters:
 ## Testing
 
 ```bash
-# After implementation, test with Trigg's API key:
-cd ~/projects/triggmagic
+# After implementation, test with the client's API key:
+cd ~/projects/acme
 
 # Check auth works
 bin/apollo-cli me
@@ -132,7 +132,7 @@ bin/apollo-cli me
 bin/apollo-cli people search --titles "Event Planner,Event Coordinator" --location "Dallas, Texas" --limit 5
 
 # Enrich a known person
-bin/apollo-cli people enrich --email "trigg@triggmagic.com"
+bin/apollo-cli people enrich --email "person@example.com"
 
 # Search organizations
 bin/apollo-cli orgs search --name "Hilton" --limit 5
@@ -144,7 +144,7 @@ bin/apollo-cli lists
 ## Key Considerations
 
 - **Credits**: People search and enrichment consume Apollo credits. The CLI should show `credits_consumed` in responses when available.
-- **Master key required**: `people search` requires a master API key (which Trigg created). Regular keys only work for enrichment.
+- **Master key required**: `people search` requires a master API key (which the client created). Regular keys only work for enrichment.
 - **Rate limits**: Apollo rate limits vary by plan. The API returns `429` with a `Retry-After` header. CLI should handle this gracefully.
 - **Pagination**: Results are paginated. Support `--page` and `--limit` flags. Max 100 per page, max 500 pages (50k records).
 - **Personal emails/phones**: Disabled by default. Add `--reveal-personal-emails` and `--reveal-phones` flags that set `reveal_personal_emails=true` / `reveal_phone_number=true`.
